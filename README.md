@@ -1,4 +1,4 @@
-# SpaceQuakePlot — seismic analysis tools (Andrea Bryant)
+# SpaceQuakePlot — seismic analysis tools (Andrea S. Bryant)
 
 Record sections, Rayleigh-pulse muting, RMS amplitude comparisons, TauP travel
 times and ray paths, and 1D model conversions, in one package you can call from
