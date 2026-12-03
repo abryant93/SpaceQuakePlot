@@ -744,9 +744,8 @@ def tool_profiles():
 def tool_convert():
     with st.sidebar:
         st.subheader("Convert a model")
-        conv = st.radio("Conversion", ["deck -> fixed-format deck", "deck -> AxiSEM .bm",
-                                       "deck -> TauP .nd", ".bm -> TauP .nd"])
-        up = st.file_uploader("Model file")
+        st.caption("AxiSEM/Salvus .bm -> TauP .nd")
+        up = st.file_uploader("Model file (.bm)")
         path = st.text_input("or path")
     src = _save_upload(up) if up is not None else _expand(path)
     if not src:
@@ -756,19 +755,10 @@ def tool_convert():
         st.error(f"Not found: {src}")
         return
     base = os.path.splitext(os.path.basename(src))[0]
-    ext = {"deck -> fixed-format deck": "_fixed.deck", "deck -> AxiSEM .bm": ".bm",
-           "deck -> TauP .nd": ".nd", ".bm -> TauP .nd": ".nd"}[conv]
-    out = os.path.join(_tmpdir(), base + ext)
+    out = os.path.join(_tmpdir(), base + ".nd")
     try:
-        if conv == "deck -> fixed-format deck":
-            sg.models.deck_fixed_format(src, out)
-        elif conv == "deck -> AxiSEM .bm":
-            sg.models.deck_to_axisem(src, out)
-        elif conv == "deck -> TauP .nd":
-            sg.models.deck_to_nd(src, out)
-        else:
-            _, _, labels = sg.models.bm_to_nd(src, out)
-            st.write("Discontinuities: " + ", ".join(f"{k} at {v:.1f} km" for k, v in labels.items()))
+        _, _, labels = sg.models.bm_to_nd(src, out)
+        st.write("Discontinuities: " + ", ".join(f"{k} at {v:.1f} km" for k, v in labels.items()))
     except Exception as e:
         st.error(f"Conversion failed: {e}")
         return

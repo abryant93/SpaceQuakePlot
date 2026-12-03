@@ -85,7 +85,7 @@ and **Save to figures/** button under each plot. Tools:
 | RMS comparison | Runs as `label | glob` lines, divided by a reference run; CSV of the values. |
 | Travel times | Curves, arrival tables and ray paths (whole globe, wedge section, or depth vs distance; one distance or a ray fan); several models at once, with a table of time differences from the first model. |
 | Model profiles | V_P/V_S or Q against depth for one or more `.bm` models. |
-| Model conversion | deck ↔ `.bm` ↔ `.nd`. |
+| Model conversion | AxiSEM/Salvus `.bm` → TauP `.nd`. |
 
 Runs are entered one per line as `label | glob`, for example
 
@@ -124,7 +124,6 @@ spacequakeplot section -h         # options for one command
 | `tt` | Travel-time curves, P `or`, S `ob` | `plot_travel_times.py` (Mark Panning) |
 | `ttable` | Arrival table, like `taup time` | How_to_run_TauP.docx |
 | `raypaths` | Ray-path figure, the readable version of `taup path --gmt` | How_to_run_TauP.docx |
-| `deck-fix`, `deck2bm`, `deck2nd` | Mineos deck conversions | Martin van Driel's scripts |
 | `bm2nd` | `.bm` → TauP `.nd` | new |
 | `qtop` | Q_κ and Q_μ against depth in the top of one or more `.bm` models (`--radius` for the original radius axis) |
 | `gui` | Opens the point-and-click interface | `R_vs_Qseismic.py` |
@@ -167,8 +166,6 @@ spacequakeplot raypaths pureice_test_aug30.nd --depth 3 --deg 20 --phases P S Sc
 spacequakeplot raypaths M02_crust30.bm --deg 20 40 60 90 --phases P S PcP ScS --view wedge -o rays_wedge.pdf
 
 # Models
-spacequakeplot deck2bm model.deck model.bm
-spacequakeplot deck2nd model.deck model.nd
 spacequakeplot bm2nd M02_crust30.bm M02_crust30.nd
 spacequakeplot qtop TitanProfile_..._anelastic.bm --depth-m 1000 -o q_top_1km.pdf
 spacequakeplot velocity TitanProfile_..._anelastic.bm --no-markers -o vpvs_soundspeeds.pdf          # whole model
@@ -238,11 +235,9 @@ you can point any command's `-o` at `figures/...` to keep results together.
    closer. `mute_rayleigh` uses each trace's own distance and sample interval.
 4. **Station labels** on sections use the trace distance; the original
    `tr.stats.distance**-1e3` put every label near 0°.
-5. **`deck2nd` dummy inner core** takes its values from the centre row as
-   intended; the original reused the last row of the previous loop.
-6. **PDF layout.** Saved with `bbox_inches="tight"` so the y-axis label isn't cut
+5. **PDF layout.** Saved with `bbox_inches="tight"` so the y-axis label isn't cut
    off, and text is stored as editable fonts (Illustrator/Inkscape).
-7. **Source position on SAC sections.** The originals pass `ev_coord=(0.5, 0)`
+6. **Source position on SAC sections.** The originals pass `ev_coord=(0.5, 0)`
    to ObsPy, which reads it as latitude 0.5°, longitude 0°, while the comment
    says `eq_lat = 0, eq_lon = 0.5`. That shifts distances by at most 0.5° (only
    noticeable near 0°). It is kept as the default so your figures match; pass
@@ -251,9 +246,8 @@ you can point any command's `-o` at `figures/...` to keep results together.
 ## Licence and credits
 
 SpaceQuakePlot is released under the MIT licence (see `LICENSE`).
-`spacequakeplot/models.py` contains Mineos deck converters by Martin van Driel (2017)
-and `spacequakeplot/taup_tools.plot_travel_times` is based on a script by Mark
-Panning (2017); both are credited in the code.
+`spacequakeplot/taup_tools.plot_travel_times` is based on a script by Mark
+Panning (2017), credited in the code.
 
 ## Originals
 

@@ -11,7 +11,7 @@ Modules
     sections     record sections, Rayleigh muting, filtering, TauP overlays
     rms          RMS amplitudes, normalised comparisons, single-trace plots
     taup_tools   build TauP models (.nd/.tvel/.bm), tables, curves, ray paths
-    models       deck <-> .bm <-> .nd conversions
+    models       .bm -> .nd conversion
     profiles     Vp/Vs and Q profiles, one or several models
     spectra      ObsPy spectrograms and amplitude spectra
     style        figure settings from your original scripts; save_pdf()

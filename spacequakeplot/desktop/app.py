@@ -1144,9 +1144,7 @@ class MainWindow(QMainWindow):
     def _opt_convert(self):
         w = QWidget()
         f = QFormLayout(w)
-        self.conv_kind = QComboBox()
-        self.conv_kind.addItems(["deck → fixed-format deck", "deck → AxiSEM .bm", "deck → TauP .nd", ".bm → TauP .nd"])
-        f.addRow("Conversion", self.conv_kind)
+        f.addRow(QLabel("AxiSEM/Salvus .bm → TauP .nd"))
         f.addRow(self._plot_button(self.do_convert, "Choose file and convert…"))
         return group("Model conversion", f)
 
@@ -1155,15 +1153,11 @@ class MainWindow(QMainWindow):
                                              self.settings.value("model_dir", os.path.expanduser("~")))
         if not src:
             return
-        k = self.conv_kind.currentIndex()
-        ext = ["_fixed.deck", ".bm", ".nd", ".nd"][k]
         out, _ = QFileDialog.getSaveFileName(self, "Save converted model",
-                                             os.path.splitext(src)[0] + ext)
+                                             os.path.splitext(src)[0] + ".nd")
         if not out:
             return
-        fn = [sg.models.deck_fixed_format, sg.models.deck_to_axisem, sg.models.deck_to_nd,
-              lambda a, b: sg.models.bm_to_nd(a, b)][k]
-        fn(src, out)
+        sg.models.bm_to_nd(src, out)
         t = QLabel(open(out).read()[:6000])
         t.setTextInteractionFlags(Qt.TextSelectableByMouse)
         t.setStyleSheet("font-family: monospace;")

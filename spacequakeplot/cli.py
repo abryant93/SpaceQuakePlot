@@ -175,14 +175,6 @@ def cmd_raypaths(a):
     print("wrote", path)
 
 
-def cmd_convert(a):
-    from . import models
-    fn = {"deck-fix": models.deck_fixed_format, "deck2bm": models.deck_to_axisem,
-          "deck2nd": models.deck_to_nd}[a.cmd]
-    fn(a.input, a.output)
-    print("wrote", a.output)
-
-
 def cmd_bm2nd(a):
     from .models import bm_to_nd
     name, R, labels = bm_to_nd(a.input, a.output)
@@ -310,14 +302,6 @@ def main(argv=None):
     p.add_argument("--cartesian", action="store_true", help="same as --view cartesian")
     p.add_argument("-o", "--output", default="ray_paths.pdf")
     p.set_defaults(func=cmd_raypaths)
-
-    for name, hlp in [("deck-fix", "deck model -> Mineos fixed format"),
-                      ("deck2bm", "deck model -> AxiSEM .bm"),
-                      ("deck2nd", "deck model -> TauP .nd")]:
-        p = sub.add_parser(name, help=hlp)
-        p.add_argument("input")
-        p.add_argument("output")
-        p.set_defaults(func=cmd_convert)
 
     p = sub.add_parser("bm2nd", help=".bm -> TauP .nd")
     p.add_argument("input")
