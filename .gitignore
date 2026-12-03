@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+# TauP models built automatically next to the model files
+*.npz
+examples/models/*.nd
+# local data (keep seismograms out of the repo)
+*.SAC
+*.nc
+*.nc.rank*
+
+# app builds
+build/
+dist/
+packaging/build/
+packaging/dist/

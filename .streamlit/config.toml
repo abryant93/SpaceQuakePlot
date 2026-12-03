@@ -1,0 +1,10 @@
+# Used when the GUI is started with `streamlit run` from this folder
+# (`spacequakeplot gui` sets the same options itself).
+[server]
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

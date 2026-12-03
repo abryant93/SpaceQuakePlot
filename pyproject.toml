@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SpaceQuakePlot"
+version = "0.1.0"
+license = { text = "MIT" }
+description = "Andrea Bryant's seismic analysis tools: record sections, RMS, TauP, model conversion. PDF figures."
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "matplotlib", "obspy", "netCDF4", "pyyaml"]
+
+[project.optional-dependencies]
+gui = ["streamlit>=1.30", "plotly>=5", "pandas"]
+app = ["PySide6>=6.5"]
+
+[project.urls]
+Homepage = "https://andreabryant.space"
+
+[project.gui-scripts]
+spacequakeplot-app = "spacequakeplot.desktop.app:main"
+
+[project.scripts]
+spacequakeplot = "spacequakeplot.cli:main"
+
+[tool.setuptools]
+packages = ["spacequakeplot", "spacequakeplot.gui", "spacequakeplot.desktop"]
